@@ -1,5 +1,5 @@
 .. meta::
-   :description: Background on the design and security of the aproxy charm.
+   :description: Explanation material explaining key concepts about the aproxy charm.
 
 .. _explanation_index:
 

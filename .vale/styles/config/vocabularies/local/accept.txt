@@ -1,5 +1,11 @@
 AI
 allowlists
 aproxy
+idempotency
+loopback
+misconfigured
 netfilter
 nftables
+proxied
+proxying
+reachability
