@@ -8,18 +8,19 @@ to introduce proxying without changing the principal application.
 ## Why a subordinate charm?
 
 Aproxy is a machine subordinate: it is attached to a principal application
-through Juju's `juju-info` integration and runs alongside each principal
+through Juju's `juju-info` relation and runs alongside each principal
 unit. Co-location lets aproxy intercept traffic without requiring the
 principal charm to manage any proxy configuration.
 
 ## How transparent proxying works
 
 The charm configures nftables to redirect matching IPv4 TCP connections to
-aproxy. For supported HTTP and TLS connections, the snap reads the HTTP
-`Host` header or the TLS server name indication (SNI) to recover the
-destination hostname and forwards the connection through the upstream proxy.
-Preserving the hostname helps an upstream proxy apply hostname-based access
-controls or auditing.
+aproxy. IPv6 traffic is not intercepted and can bypass the upstream proxy
+unless separately blocked or proxied. For supported HTTP and TLS connections,
+the snap reads the HTTP `Host` header or the TLS server name indication (SNI)
+to recover the destination hostname and forwards the connection through the
+upstream proxy. Preserving the hostname helps an upstream proxy apply
+hostname-based access controls or auditing.
 
 The charm intercepts destination ports 80 and 443 by default. Operators can
 change the selected ports and exempt specific IP addresses or networks.
