@@ -30,6 +30,6 @@ services remain accessible.
 ## When to use aproxy
 
 Aproxy is useful when workloads need to use a shared upstream proxy but do not
-support proxy configuration. It it less useful if the application already supports
+support proxy configuration. It is less useful if the application already supports
 proxy configuration management, as transparent interception introduces
 machine-level network rules and an additional service dependency.
