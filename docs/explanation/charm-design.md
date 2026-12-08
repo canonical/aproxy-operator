@@ -5,7 +5,7 @@ settings themselves. It redirects selected connections to the aproxy snap,
 which forwards them through an existing upstream proxy. This allows operators
 to introduce proxying without changing the principal application.
 
-## Why a subordinate charm?
+## Why use a subordinate charm
 
 Aproxy is a machine subordinate: it is attached to a principal application
 through Juju's `juju-info` relation and runs alongside each principal
